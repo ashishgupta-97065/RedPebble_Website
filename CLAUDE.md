@@ -88,10 +88,12 @@ from LinkedIn posts before it replaces the root. The live `/` is untouched until
 - **Assets:** v2 files use ABSOLUTE `/assets/...` paths (root assets are shared, nothing duplicated).
   Per-case-study share images live in `public/assets/og/<slug>.png` (1200×630, rendered from
   `/v2/_og/template?stat=..&title=..&ctx=..` with a headless browser).
-- **Icons:** the pebble-stack mark (red / grey / black stones on black) is the site icon. Square, black
-  background, no transparency: `favicon-32.png`, `favicon.png` (64, tighter crop), `apple-touch-icon.png`
-  (180), `redpebble-icon-512.png`, `redpebble-linkedin-400.png` (LinkedIn company logo). Regenerate all
-  from `design/redpebble-icon-master.png` (1254px, not deployed) if it changes.
+- **Icons / logo:** the glossy pebble stack (red / grey / black) has a TRANSPARENT master at
+  `design/redpebble-icon-master.png` (not deployed). Derived: `favicon-32.png`, `favicon.png` (transparent),
+  `redpebble-icon-512.png` (transparent), `apple-touch-icon.png` (180, on black), `redpebble-linkedin-400.png`
+  (on black, LinkedIn company logo). The same stones are composited into `redpebble-logo-white.png`
+  (header), `redpebble-logo.png` (full logo / JSON-LD) and `og-image.png`; the case-study share images
+  pick up the header logo via `_og/template.html`. These files are shared with the live root.
 - **Links:** internal links are extension-less (`/v2/privacy`, `/v2/case-studies/x`): Cloudflare 307s `*.html`.
 - **Copy edits go to v2 only** until promotion; target promotion within 2–3 weeks of launch so the
   two copies don't drift. Draft copy is marked `TODO-verify` (KPI context lines, case-study bodies,
