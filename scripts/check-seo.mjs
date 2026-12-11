@@ -1,15 +1,13 @@
 // SEO check for the static HTML pages. No dependencies.
-//   node scripts/check-seo.mjs              # staging: checks public/v2 (noindex + /v2/ URLs allowed)
-//   node scripts/check-seo.mjs --promoted   # after promotion: checks public/, and fails on any
-//                                           # noindex or leftover /v2/ URL
+//   node scripts/check-seo.mjs   # checks public/; fails on any noindex or leftover /v2/ URL
+//                                # (v2 was promoted to the root; /v2/* now 301s via public/_redirects)
 // Exits 1 on any failure. *.dc.html views are skipped (their copy is mirrored in #rp-seo, which
 // check-copy-sync.mjs covers); so is the share-image template (_og/).
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const promoted = process.argv.includes('--promoted');
-const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'public', promoted ? '' : 'v2');
+const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'public');
 const ORIGIN = 'https://redpebble.ai/';
 
 const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', mdash: '—', ndash: '–', rsquo: '’', lsquo: '‘', ldquo: '“', rdquo: '”', times: '×', middot: '·', rarr: '→', larr: '←', copy: '©', hellip: '…' };
@@ -23,7 +21,7 @@ function pages(dir) {
   for (const name of readdirSync(dir)) {
     const p = path.join(dir, name);
     if (statSync(p).isDirectory()) {
-      if (name === '_og' || name === 'assets' || (promoted && name === 'v2')) continue;
+      if (name === '_og' || name === 'assets' || name === 'v2') continue;
       out.push(...pages(p));
     } else if (name.endsWith('.html') && !name.endsWith('.dc.html')) out.push(p);
   }
@@ -37,7 +35,7 @@ const meta = (html, attr, name) => {
 
 let failures = 0;
 for (const file of pages(root).sort()) {
-  const rel = path.relative(path.join(root, promoted ? '' : '..'), file);
+  const rel = path.relative(root, file);
   const html = readFileSync(file, 'utf8');
   const errs = [];
   const need = (ok, msg) => { if (!ok) errs.push(msg); };
@@ -72,10 +70,8 @@ for (const file of pages(root).sort()) {
   }
 
   const noindex = /<meta name="robots" content="[^"]*noindex/i.test(html);
-  if (promoted) {
-    need(!noindex, 'still noindex');
-    need(!/https:\/\/redpebble\.ai\/v2\/|href="\/v2\//.test(html), 'leftover /v2/ URL');
-  }
+  need(!noindex, 'still noindex');
+  need(!/https:\/\/redpebble\.ai\/v2\/|href="\/v2\//.test(html), 'leftover /v2/ URL');
   const status = errs.length ? 'FAIL' : 'ok  ';
   console.log(`${status} ${rel}${noindex ? '  (noindex)' : ''}`);
   for (const e of errs) console.log('       - ' + e);

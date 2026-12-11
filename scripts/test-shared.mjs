@@ -1,4 +1,4 @@
-// Unit tests for public/v2/redpebble-shared.js. No dependencies.
+// Unit tests for public/redpebble-shared.js. No dependencies.
 // Run: node --test scripts/test-*.mjs
 //
 // The file is loaded into a fresh vm context per test with stubbed browser
@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const SRC = readFileSync(path.join(here, '..', 'public', 'v2', 'redpebble-shared.js'), 'utf8');
+const SRC = readFileSync(path.join(here, '..', 'public', 'redpebble-shared.js'), 'utf8');
 
 function makeStorage({ throws = false } = {}) {
   const m = new Map();
@@ -41,11 +41,12 @@ function makeEl(tag) {
 }
 
 function load({
-  search = '', referrer = '', ua = 'Mozilla/5.0', fetchImpl, partnerId = '', bookingUrl = '',
+  search = '', referrer = '', ua = 'Mozilla/5.0', fetchImpl, partnerId = '', gaId = '', bookingUrl = '',
   hero = false, storageThrows = false, session, local,
 } = {}) {
   let src = SRC;
   if (partnerId) src = src.replace("var LINKEDIN_PARTNER_ID = '';", `var LINKEDIN_PARTNER_ID = '${partnerId}';`);
+  src = src.replace(/var GA4_MEASUREMENT_ID = '[^']*';/, `var GA4_MEASUREMENT_ID = '${gaId}';`);
   if (bookingUrl) src = src.replace("var BOOKING_URL = '';", `var BOOKING_URL = '${bookingUrl}';`);
   const timers = [];
   const beacons = [];
@@ -59,7 +60,7 @@ function load({
     _l: {},
     addEventListener(t, fn) { (document._l[t] ||= []).push(fn); },
   };
-  const location = { search, href: 'https://redpebble.ai/v2/' + search, reload() { location.reloaded = true; } };
+  const location = { search, href: 'https://redpebble.ai/' + search, reload() { location.reloaded = true; } };
   const win = {
     document, location, innerWidth: 400,
     navigator: { userAgent: ua, sendBeacon: (u) => { beacons.push(u); return true; } },
@@ -189,7 +190,7 @@ test('sendContact: success:true (boolean) is accepted', async () => {
 // ---- Consent + Insight Tag -------------------------------------------------
 const scripts = (document) => document.head.children.filter((c) => c.tagName === 'SCRIPT');
 
-test('consent: no Partner ID → no bar, no tag', () => {
+test('consent: no IDs → no bar, no tag', () => {
   const { document, RP } = load({});
   assert.equal(document.body.children.length, 0);
   assert.equal(scripts(document).length, 0);
@@ -238,6 +239,52 @@ test('consent: Cookie settings re-shows the bar; Decline after Accept reloads', 
   bar.children[2].click();
   assert.equal(win.location.reloaded, true);
   assert.equal(local.getItem('rp_consent'), 'declined');
+});
+
+test('GA: shipped source has the Measurement ID set', () => {
+  assert.match(SRC, /var GA4_MEASUREMENT_ID = 'G-[A-Z0-9]+';/);
+});
+
+test('GA: ID set → bar shown, nothing before Accept; Accept loads exactly one gtag script', () => {
+  const { document, win } = load({ gaId: 'G-TEST123' });
+  const bar = document.body.children[0];
+  assert.ok(bar, 'bar shown');
+  assert.match(bar.children[0].innerHTML, /Google Analytics/);
+  assert.equal(scripts(document).length, 0);
+  assert.equal(win.gtag, undefined);
+  bar.children[1].click();
+  bar.children[1].click();
+  assert.equal(scripts(document).length, 1);
+  assert.equal(scripts(document)[0].src, 'https://www.googletagmanager.com/gtag/js?id=G-TEST123');
+  const cfg = win.dataLayer.find((a) => a[0] === 'config');
+  assert.equal(cfg[1], 'G-TEST123');
+});
+
+test('GA: Decline loads nothing', () => {
+  const { document, win } = load({ gaId: 'G-TEST123' });
+  document.body.children[0].children[2].click();
+  assert.equal(scripts(document).length, 0);
+  assert.equal(win.dataLayer, undefined);
+});
+
+test('GA + LinkedIn: Accept loads both tags', () => {
+  const { document } = load({ gaId: 'G-TEST123', partnerId: '1234567' });
+  const bar = document.body.children[0];
+  assert.match(bar.children[0].innerHTML, /Google Analytics and LinkedIn/);
+  bar.children[1].click();
+  assert.equal(scripts(document).length, 2);
+});
+
+test('GA: track() mirrors events to gtag after Accept, and still sends the beacon', () => {
+  const local = makeStorage();
+  local.setItem('rp_consent', 'accepted');
+  const { RP, win, beacons } = load({ gaId: 'G-TEST123', local, search: '?utm_source=linkedin&utm_content=post-1' });
+  RP.track('cta-see-how');
+  const ev = win.dataLayer.find((a) => a[0] === 'event');
+  assert.equal(ev[1], 'cta-see-how');
+  assert.equal(ev[2].utm_source, 'linkedin');
+  assert.equal(ev[2].utm_content, 'post-1');
+  assert.ok(beacons.some((b) => b.startsWith('/__event/cta-see-how/')));
 });
 
 // ---- Ready / fail ----------------------------------------------------------

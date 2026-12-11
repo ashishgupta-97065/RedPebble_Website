@@ -22,6 +22,9 @@
   .rp-field::placeholder { color:rgba(246,251,255,.42); font-weight:400; }
   .rp-field:focus { border-color:rgba(228,15,0,.85); background:rgba(255,255,255,.11); box-shadow:0 0 0 3px rgba(228,15,0,.16); }
   textarea.rp-field { resize:none; line-height:1.55; }
+  .rp-booking,.rp-cookie-link{display:none !important;}
+  html.rp-booking-on .rp-booking{display:inline-flex !important;}
+  html.rp-consent-on .rp-cookie-link{display:inline !important;}
 </style>
 <script src="./redpebble-shared.js"></script>
 </helmet>
@@ -42,13 +45,14 @@
       radial-gradient(ellipse 40% 46% at 62% 52%, rgba(255,255,255,.5) 0%, rgba(255,255,255,.42) 54%, rgba(255,255,255,0) 74%),
       radial-gradient(ellipse 30% 40% at 80% 64%, rgba(255,255,255,.46) 0%, rgba(255,255,255,.4) 50%, rgba(255,255,255,0) 72%),
       radial-gradient(ellipse 60% 30% at 50% 72%, rgba(255,255,255,.48) 0%, rgba(255,255,255,.36) 50%, rgba(255,255,255,0) 80%);"></div>
-    <img src="assets/redpebble-logo-white.png" alt="RedPebble.ai" style="position:relative; display:block; height:84px; width:auto; z-index:1; filter:drop-shadow(0 2px 10px rgba(0,0,0,.35));" />
+    <img src="/assets/redpebble-logo-white.png" alt="RedPebble.ai" style="position:relative; display:block; height:84px; width:auto; z-index:1; filter:drop-shadow(0 2px 10px rgba(0,0,0,.35));" />
   </div>
 
   <div style="position:absolute; top:25px; right:36px; z-index:6; display:flex; align-items:center; gap:11px;">
     <a href="?view=mobile" title="View mobile site" aria-label="Switch to mobile view" style="width:38px; height:38px; border-radius:999px; display:flex; align-items:center; justify-content:center; color:inherit; text-decoration:none; border:1px solid rgba(255,255,255,.45); opacity:.85; backdrop-filter:blur(6px);">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.2"></rect><line x1="10.5" y1="18.5" x2="13.5" y2="18.5"></line></svg>
     </a>
+    <a href="/case-studies/" data-rp-track="cta-see-how" style="font-family:'Manrope',sans-serif; font-weight:500; font-size:12.5px; letter-spacing:.04em; text-decoration:none; color:inherit; border:1px solid rgba(255,255,255,.45); padding:9px 18px; border-radius:999px; opacity:.85; backdrop-filter:blur(6px);">See how it works</a>
     <a ref="{{ navCtaRef }}" href="#contact" style="font-family:'Manrope',sans-serif; font-weight:500; font-size:12.5px; letter-spacing:.04em; text-decoration:none; color:inherit; border:1px solid rgba(255,255,255,.45); padding:9px 18px; border-radius:999px; opacity:.85; backdrop-filter:blur(6px);">Talk to us</a>
   </div>
 
@@ -78,8 +82,10 @@
 
   <div class="rp-legal" style="position:absolute; right:36px; bottom:36px; z-index:8; display:flex; align-items:center; gap:10px; font-family:'Manrope',sans-serif; font-weight:500; font-size:12.5px; letter-spacing:.02em; color:rgba(246,247,248,.72); white-space:nowrap; text-shadow:0 1px 10px rgba(0,0,0,.6);">
     <a href="https://www.youtube.com/@RedPebbleAiEducation" target="_blank" rel="noopener" aria-label="RedPebble on YouTube" style="display:inline-flex; align-items:center; gap:7px; color:inherit; text-decoration:none;"><svg width="20" height="14" viewBox="0 0 28 20" aria-hidden="true" style="display:block; flex:0 0 auto;"><path d="M27.4 3.1A3.5 3.5 0 0 0 24.9.6C22.7 0 14 0 14 0S5.3 0 3.1.6A3.5 3.5 0 0 0 .6 3.1C0 5.3 0 10 0 10s0 4.7.6 6.9a3.5 3.5 0 0 0 2.5 2.5C5.3 20 14 20 14 20s8.7 0 10.9-.6a3.5 3.5 0 0 0 2.5-2.5c.6-2.2.6-6.9.6-6.9s0-4.7-.6-6.9z" fill="#FF0000"/><path d="M11.2 14.3 18.4 10l-7.2-4.3z" fill="#FFFFFF"/></svg><span>RedPebble on YouTube</span></a><span style="opacity:.4;">&middot;</span>
+    <a href="https://www.linkedin.com/company/redpebble-ai/" target="_blank" rel="noopener" data-rp-track="follow-linkedin" aria-label="RedPebble on LinkedIn" style="display:inline-flex; align-items:center; gap:7px; color:inherit; text-decoration:none;"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" style="display:block; flex:0 0 auto;"><rect width="24" height="24" rx="4" fill="#0A66C2"/><path d="M7.1 9.5H4.6V19h2.5V9.5zM5.85 5.2a1.45 1.45 0 1 0 0 2.9 1.45 1.45 0 0 0 0-2.9zM19.4 13.6c0-2.55-.55-4.3-3.5-4.3-1.42 0-2.37.78-2.76 1.52h-.04V9.5h-2.4V19h2.5v-4.7c0-1.24.24-2.44 1.77-2.44 1.51 0 1.53 1.42 1.53 2.52V19h2.5l.4-5.4z" fill="#fff"/></svg><span>RedPebble on LinkedIn</span></a><span style="opacity:.4;">&middot;</span>
     <a href="/privacy" target="_blank" rel="noopener" style="color:inherit; text-decoration:none;">Privacy Policy</a><span style="opacity:.4;">&middot;</span>
     <a href="/terms" target="_blank" rel="noopener" style="color:inherit; text-decoration:none;">Terms of Service</a>
+    <span class="rp-cookie-link"><span style="opacity:.4;">&middot;</span> <a href="#" data-rp-action="cookie-settings" style="color:inherit; text-decoration:none;">Cookie settings</a></span>
   </div>
 
   <div ref="{{ contactRef }}" style="position:absolute; inset:0; z-index:40; display:flex; align-items:center; justify-content:center; padding:28px; opacity:0; pointer-events:none; transition:opacity .65s ease; background:radial-gradient(120% 120% at 50% 40%, rgba(6,14,22,.32) 0%, rgba(6,14,22,.62) 100%); backdrop-filter:blur(4px); cursor:default;">
@@ -89,12 +95,12 @@
 
       <!-- profile -->
       <div style="padding:46px 40px; background:rgba(255,255,255,.05); border-right:1px solid rgba(255,255,255,.1); display:flex; flex-direction:column;">
-        <img src="assets/ashish.png" alt="Ashish Gupta" style="width:104px; height:104px; border-radius:999px; object-fit:cover; object-position:center 28%; border:2px solid rgba(255,255,255,.28); box-shadow:0 12px 34px rgba(0,0,0,.4);" />
+        <picture style="display:block;"><source srcset="/assets/ashish-208.webp" type="image/webp" /><img src="/assets/ashish-208.jpg" alt="Ashish Gupta" width="104" height="104" style="width:104px; height:104px; border-radius:999px; object-fit:cover; object-position:center; border:2px solid rgba(255,255,255,.28); box-shadow:0 12px 34px rgba(0,0,0,.4);" /></picture>
         <div style="font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:23px; letter-spacing:-.01em; margin-top:24px;">Ashish Gupta</div>
-        <div style="font-family:'Manrope',sans-serif; font-weight:500; font-size:13px; letter-spacing:.04em; opacity:.66; margin-top:6px;">Chief AI Rippler, <span style="color:#ff5b4d;">RedPebble.ai</span></div>
-        <p style="font-family:'Manrope',sans-serif; font-weight:400; font-size:14.5px; line-height:1.62; opacity:.84; margin:22px 0 0;">Post a 2-decade CTO stint across large startups like PolicyBazaar, Progcap, HealthKart &amp; Niva Bupa, I am now focussed on helping organizations adopt AI in a meaningful way.</p>
+        <div style="font-family:'Manrope',sans-serif; font-weight:500; font-size:13px; letter-spacing:.04em; opacity:.66; margin-top:6px;">Founder &amp; Chief AI Rippler, <span style="color:#ff5b4d;">RedPebble.ai</span></div>
+        <p style="font-family:'Manrope',sans-serif; font-weight:400; font-size:14.5px; line-height:1.62; opacity:.84; margin:22px 0 0;">Post a 2-decade CTO stint across large startups like PolicyBazaar, Progcap, HealthKart &amp; Niva Bupa, I am now focused on helping organizations adopt AI in a meaningful way.</p>
         <p style="font-family:'Manrope',sans-serif; font-weight:400; font-size:14.5px; line-height:1.62; opacity:.84; margin:14px 0 0;">No theories, no fluff &mdash; achieve real-world KPIs and transform your organization with AI that adapts to you.</p>
-        <a href="https://www.linkedin.com/in/ashishgupta97065/" target="_blank" rel="noopener" style="margin-top:auto; display:inline-flex; align-items:center; gap:9px; align-self:flex-start; font-family:'Manrope',sans-serif; font-weight:600; font-size:13px; letter-spacing:.02em; text-decoration:none; color:#f6fbff; padding:11px 18px; border-radius:999px; border:1px solid rgba(255,255,255,.24); background:rgba(255,255,255,.06); transition:background .25s ease;" style-hover="background:rgba(255,255,255,.16);">
+        <a href="https://www.linkedin.com/in/ashishgupta97065/" target="_blank" rel="noopener" data-rp-track="founder-linkedin" style="margin-top:auto; display:inline-flex; align-items:center; gap:9px; align-self:flex-start; font-family:'Manrope',sans-serif; font-weight:600; font-size:13px; letter-spacing:.02em; text-decoration:none; color:#f6fbff; padding:11px 18px; border-radius:999px; border:1px solid rgba(255,255,255,.24); background:rgba(255,255,255,.06); transition:background .25s ease;" style-hover="background:rgba(255,255,255,.16);">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>
           Connect on LinkedIn
         </a>
@@ -133,6 +139,7 @@
             </div>
             <button ref="{{ contactSubmitRef }}" type="submit" style="margin-top:6px; font-family:'Manrope',sans-serif; font-weight:600; font-size:15px; letter-spacing:.01em; border:none; cursor:pointer; padding:16px 28px; border-radius:999px; background:#e40f00; color:#fff; box-shadow:0 14px 40px rgba(228,15,0,.42); transition:transform .2s ease, box-shadow .2s ease;" style-hover="transform:translateY(-2px); box-shadow:0 18px 48px rgba(228,15,0,.5);">Send it &rarr;</button>
           </form>
+          <div ref="{{ contactNoteRef }}"></div>
           <p style="font-family:'Manrope',sans-serif; font-weight:400; font-size:12px; letter-spacing:.02em; opacity:.55; margin:14px 0 0; text-align:center;">By sending, you agree to our <a href="/privacy" target="_blank" rel="noopener" style="color:inherit; text-decoration:underline;">Privacy Policy</a> and <a href="/terms" target="_blank" rel="noopener" style="color:inherit; text-decoration:underline;">Terms</a>.</p>
         </div>
 
@@ -140,7 +147,12 @@
           <div style="width:62px; height:62px; border-radius:999px; background:rgba(228,15,0,.16); border:1px solid rgba(228,15,0,.5); display:flex; align-items:center; justify-content:center; color:#ff5b4d; font-size:30px;">&#10003;</div>
           <div style="font-family:'Cormorant Garamond',serif; font-weight:500; font-size:40px; line-height:1.04; margin-top:24px;">Thank you.</div>
           <p style="font-family:'Manrope',sans-serif; font-weight:400; font-size:15px; line-height:1.6; opacity:.84; margin:16px 0 0; max-width:380px;">Your note is on its way to Ashish. We&rsquo;ll be in touch shortly &mdash; the first ripple is already moving.</p>
-          <button ref="{{ contactResetRef }}" type="button" style="margin-top:30px; font-family:'Manrope',sans-serif; font-weight:600; font-size:13px; letter-spacing:.02em; cursor:pointer; padding:11px 22px; border-radius:999px; border:1px solid rgba(255,255,255,.24); background:rgba(255,255,255,.06); color:#f6fbff;">Back to the river</button>
+          <div ref="{{ thanksNoteRef }}"></div>
+          <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:26px;">
+            <a href="https://www.linkedin.com/company/redpebble-ai/" target="_blank" rel="noopener" data-rp-track="follow-linkedin" style="display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:0 22px; border-radius:999px; background:#e40f00; color:#fff; text-decoration:none; font-family:'Manrope',sans-serif; font-weight:600; font-size:13.5px; box-shadow:0 12px 34px rgba(228,15,0,.4);"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" style="display:block; flex:0 0 auto;"><rect width="24" height="24" rx="4" fill="#0A66C2"/><path d="M7.1 9.5H4.6V19h2.5V9.5zM5.85 5.2a1.45 1.45 0 1 0 0 2.9 1.45 1.45 0 0 0 0-2.9zM19.4 13.6c0-2.55-.55-4.3-3.5-4.3-1.42 0-2.37.78-2.76 1.52h-.04V9.5h-2.4V19h2.5v-4.7c0-1.24.24-2.44 1.77-2.44 1.51 0 1.53 1.42 1.53 2.52V19h2.5l.4-5.4z" fill="#fff"/></svg>Follow us on LinkedIn</a>
+            <a href="#" class="rp-booking" data-rp-action="book" style="align-items:center; min-height:44px; padding:0 22px; border-radius:999px; border:1px solid rgba(255,255,255,.3); color:#f6fbff; text-decoration:none; font-family:'Manrope',sans-serif; font-weight:600; font-size:13.5px;">Book 20 min with Ashish</a>
+          </div>
+          <button ref="{{ contactResetRef }}" type="button" style="margin-top:18px; font-family:'Manrope',sans-serif; font-weight:600; font-size:13px; letter-spacing:.02em; cursor:pointer; padding:11px 22px; border-radius:999px; border:1px solid rgba(255,255,255,.24); background:rgba(255,255,255,.06); color:#f6fbff;">Back to the river</button>
         </div>
       </div>
 
@@ -153,11 +165,11 @@
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    ['rootRef','glRef','fxRef','grainRef','redRef','navCtaRef','introRef','introTitleRef','introSubRef','pitchRef','pitchMainRef','pitchSubRef','ctaRef','ctaBtnRef','dotsRef','hintRef','boyRef','propsRef','topRef','contactRef','contactCloseRef','contactFormRef','contactFormWrapRef','contactThanksRef','contactSubmitRef','contactResetRef'].forEach(r => this[r] = React.createRef());
+    ['rootRef','glRef','fxRef','grainRef','redRef','navCtaRef','introRef','introTitleRef','introSubRef','pitchRef','pitchMainRef','pitchSubRef','ctaRef','ctaBtnRef','dotsRef','hintRef','boyRef','propsRef','topRef','contactRef','contactCloseRef','contactFormRef','contactFormWrapRef','contactThanksRef','contactSubmitRef','contactNoteRef','thanksNoteRef','contactResetRef'].forEach(r => this[r] = React.createRef());
   }
   renderVals() {
     const o = {};
-    ['rootRef','glRef','fxRef','grainRef','redRef','navCtaRef','introRef','introTitleRef','introSubRef','pitchRef','pitchMainRef','pitchSubRef','ctaRef','ctaBtnRef','dotsRef','hintRef','boyRef','propsRef','topRef','contactRef','contactCloseRef','contactFormRef','contactFormWrapRef','contactThanksRef','contactSubmitRef','contactResetRef'].forEach(r => o[r] = this[r]);
+    ['rootRef','glRef','fxRef','grainRef','redRef','navCtaRef','introRef','introTitleRef','introSubRef','pitchRef','pitchMainRef','pitchSubRef','ctaRef','ctaBtnRef','dotsRef','hintRef','boyRef','propsRef','topRef','contactRef','contactCloseRef','contactFormRef','contactFormWrapRef','contactThanksRef','contactSubmitRef','contactNoteRef','thanksNoteRef','contactResetRef'].forEach(r => o[r] = this[r]);
     return o;
   }
 
@@ -195,11 +207,17 @@ class Component extends DCLogic {
     this.HOPX = [this.boyX, 1080, 1820, 2480, 3120, 3700, 4220];
     this.ARC = [78,66,56,46,36,22];
     this.HOPS = [
-      { pitch:'AI, Tailored to You', fs:0.8, sub:'AI services that understand your process and gets AI to adapt to you — not the other way round.' },
-      { pitch:'Real KPIs, Real Solutions', fs:0.8, bullets:['100% AI written code','300 people manpower automation','80% TAT reduction','90% less errors'], tail:'No fluff — just impact.' },
-      { pitch:'From Copilot to AutoPilot', fs:1.22, bullets:['Humans have office hours, AI doesn\u2019t.','Unlock 300% efficiency with 24×7 agents.'] },
-      { pitch:'Ownership Is Everything', fs:0.8, sub:'Own all AI assets built for you — control your destiny forever.' },
-      { pitch:'Ubiquitous, Versatile & Efficacious', bullets:['Development','Operations','Calling','Content & Media Gen','Analytics','Sales'], tail:'Every process, transformed.' },
+      { pitch:'AI, Tailored to You', fs:0.8, sub:'AI services that understand your process and get AI to adapt to you, not the other way round.' },
+      { pitch:'Real KPIs, Real Solutions', fs:0.8, bullets:[
+        // Keep in sync with main.dc.html and #rp-seo in index.html.
+        { stat:'100% AI-written code', ctx:'for a fintech product team\u2019s new platform build' },
+        { stat:'300-person manpower automated', ctx:'back-office operations at an insurance distributor' },
+        { stat:'80% TAT reduction', ctx:'for a lending ops team in 8 weeks' },
+        { stat:'90% fewer errors', ctx:'in document processing for a healthcare business' },
+      ], tail:'No fluff \u2014 just impact.' },
+      { pitch:'From Copilot to Autopilot', fs:1.22, bullets:['Humans have office hours, not AI.','Get 300% more via 24\u00d77 agents.'] },
+      { pitch:'Ownership Is Everything', fs:0.8, sub:'Own every AI asset we build for you: control your destiny, forever.' },
+      { pitch:'Ubiquitous, Versatile & Efficacious', bullets:['Development','Operations','Calling','Content & Media','Analytics','Sales'], tail:'Every process, transformed.' },
     ];
     this.beat=0; this.camX=this.boyX; this.pebbleX=this.boyX; this.pebbleY=0; this.pebbleAlpha=1; this.pebbleScale=1;
     this.spin=0.3; this.boyThrow=0; this.trail=[]; this.particles=[]; this.rings=[]; this.foam=[]; this.motes=null;
@@ -224,7 +242,10 @@ class Component extends DCLogic {
     const _bp=_sp.get('beat');
     if(_bp){ setTimeout(()=>{ const bb=Math.max(1,Math.min(5,+_bp)); this.beat=bb; this.camX=this.HOPX[bb]; this.pebbleX=this.HOPX[bb]; this.pebbleY=this.waterLine; this.pebbleAlpha=1; this.showBeatContent(bb); this.locked=true; }, 500); }
 
-    this.onKey=(e)=>{ const k=e.key;
+    this.onKey=(e)=>{ const RP=window.RedPebbleShared;
+      // v2: shared guard, so typing in the contact form (or Space/Enter on a focused button) is never hijacked.
+      if(RP&&RP.navKeyDir){ const d=RP.navKeyDir(e,{enter:true}); if(d===1||d===-1){ e.preventDefault(); this.advance(d); } return; }
+      const k=e.key, tg=e.target&&e.target.tagName; if(tg==='INPUT'||tg==='TEXTAREA'||tg==='SELECT') return;
       if(['ArrowRight','ArrowDown',' ','Enter','PageDown'].includes(k)){e.preventDefault();this.advance(1);}
       else if(['ArrowLeft','ArrowUp','PageUp'].includes(k)){e.preventDefault();this.advance(-1);} };
     this.onWheel=(e)=>{ e.preventDefault(); if(this.locked) return; this.wheelAcc+=e.deltaY; if(Math.abs(this.wheelAcc)>55){this.advance(this.wheelAcc>0?1:-1); this.wheelAcc=0;} };
@@ -252,6 +273,9 @@ class Component extends DCLogic {
     if(this.contactFormRef.current) this.contactFormRef.current.addEventListener('submit',(e)=>this.submitContact(e));
     this.onEsc=(e)=>{ if(e.key==='Escape'&&this.contactOpen) this.closeContact(); };
     window.addEventListener('keydown',this.onEsc);
+    // v2: tell the router's first-paint hero we're live; honour /#contact deep links.
+    if(!this.glFail){ (function r(n){ if(window.RedPebbleShared) window.RedPebbleShared.viewReady(); else if(n) setTimeout(()=>r(n-1),100); })(50); }
+    if(location.hash==='#contact') setTimeout(()=>this.openContact(),400);
   }
 
   openContact(){
@@ -274,15 +298,23 @@ class Component extends DCLogic {
     const data={};
     new FormData(f).forEach((v,k)=>{ data[k]=v; });
     if(btn){ btn.textContent='Sending\u2026'; btn.disabled=true; btn.style.opacity='.7'; }
-    const showThanks=()=>{
+    // Shared send-mail logic lives in redpebble-shared.js (window.RedPebbleShared), loaded in <helmet>.
+    const RP=window.RedPebbleShared;
+    const note=this.contactNoteRef.current, tnote=this.thanksNoteRef.current;
+    if(note) note.innerHTML='';
+    if(tnote) tnote.innerHTML='';
+    const resetBtn=()=>{ if(btn){ btn.textContent='Send it \u2192'; btn.disabled=false; btn.style.opacity='1'; } };
+    const handle=(result)=>{
+      resetBtn();
+      const msg=RP?RP.sendResultMessage(result):{kind:'thanks',text:''};
+      if(msg.kind==='error-inapp'){ if(note&&RP) note.appendChild(RP.buildResultNote(msg)); return; } // keep what they typed
       if(this.contactFormWrapRef.current) this.contactFormWrapRef.current.style.display='none';
       if(this.contactThanksRef.current) this.contactThanksRef.current.style.display='flex';
-      if(btn){ btn.textContent='Send it \u2192'; btn.disabled=false; btn.style.opacity='1'; }
+      if(msg.kind==='thanks-mailto' && tnote && RP) tnote.appendChild(RP.buildResultNote(msg));
       f.reset();
     };
-    // Shared send-mail logic lives in redpebble-shared.js (window.RedPebbleShared), loaded in <helmet>.
-    const send = (window.RedPebbleShared && window.RedPebbleShared.sendContact) ? window.RedPebbleShared.sendContact(data) : Promise.resolve();
-    Promise.resolve(send).then(showThanks).catch(showThanks);
+    const send=(RP&&RP.sendContact)?RP.sendContact(data):Promise.resolve({ok:false,method:'inapp'});
+    Promise.resolve(send).then(handle, ()=>handle({ok:false,method:'inapp'}));
   }
   componentDidUpdate(prev){ if(prev.mood!==this.props.mood || prev.accent!==this.props.accent){ this.buildPalette(); } }
   componentWillUnmount(){
@@ -300,7 +332,7 @@ class Component extends DCLogic {
   initGL(){
     const cv=this.glRef.current;
     const gl=cv.getContext('webgl',{antialias:true,alpha:false}) || cv.getContext('experimental-webgl');
-    this.gl=gl; if(!gl){ this.glFail=true; return; }
+    this.gl=gl; if(!gl){ this.glFail=true; if(window.RedPebbleShared) window.RedPebbleShared.viewFailed('webgl'); return; }
     const vs=`attribute vec2 aPos; varying vec2 vUv; void main(){ vUv=(aPos+1.0)*0.5; gl_Position=vec4(aPos,0.0,1.0);}`;
     const fs=`
 precision highp float;
@@ -659,7 +691,7 @@ void main(){
     const treeIds=[5,6,7,8,9,10,11,12,13,14,15,16,17,18,37,38,39,40,41,42,43,44,45,46,47,48,49];
     const stumpIds=[23,24,25];
     this.foliageTrees=[]; this.foliageStumps=[];
-    const load=(id,arr)=>{ const img=new Image(); img.onload=()=>{img._ready=true;}; img.src='assets/kenney/foliage/'+String(id).padStart(3,'0')+'.png'; arr.push(img); };
+    const load=(id,arr)=>{ const img=new Image(); img.onload=()=>{img._ready=true;}; img.src='/assets/kenney/foliage/'+String(id).padStart(3,'0')+'.png'; arr.push(img); };
     treeIds.forEach(id=>load(id,this.foliageTrees));
     stumpIds.forEach(id=>load(id,this.foliageStumps));
   }
@@ -838,28 +870,28 @@ void main(){
   initProps3D(){
     // world X relative to boy at 220; camX starts at 220, sx(wx)=wx-camX+W*0.34
     this.PROPS=[
-      {key:'chest', url:'assets/kenney/pirate/chest.glb',             worldX:-35,  base:'foot',  px:108, rotY:0.6,  yoff:0, gy:0.65},
+      {key:'chest', url:'/assets/kenney/pirate/chest.glb',             worldX:-35,  base:'foot',  px:108, rotY:0.6,  yoff:0, gy:0.65},
       {key:'picnic', base:'foot', worldX:100, gy:0.65, px:118, rotY:0.45, yoff:0, multi:[
-        {url:'assets/kenney/food/cutting-board-round.glb'},
-        {url:'assets/kenney/food/burger.glb',          s:0.58, x:-0.34, z:0.12,  ry:0.4},
-        {url:'assets/kenney/food/carrot.glb',          s:0.66, x:0.30,  z:0.30,  ry:0.7},
-        {url:'assets/kenney/food/donut-sprinkles.glb', s:0.44, x:0.36,  z:-0.18, ry:0},
-        {url:'assets/kenney/food/cherries.glb',        s:0.40, x:-0.06, z:-0.32, ry:-0.3}
+        {url:'/assets/kenney/food/cutting-board-round.glb'},
+        {url:'/assets/kenney/food/burger.glb',          s:0.58, x:-0.34, z:0.12,  ry:0.4},
+        {url:'/assets/kenney/food/carrot.glb',          s:0.66, x:0.30,  z:0.30,  ry:0.7},
+        {url:'/assets/kenney/food/donut-sprinkles.glb', s:0.44, x:0.36,  z:-0.18, ry:0},
+        {url:'/assets/kenney/food/cherries.glb',        s:0.40, x:-0.06, z:-0.32, ry:-0.3}
       ]},
-      {key:'boat',  url:'assets/kenney/watercraft/boat-row-small.glb',worldX:560,  base:'water', px:90,  rotY:1.4,  yoff:26, bob:1, phase:0.0, bobAmp:5, rockAmp:0.055, bobSpd:0.0016},
-      {key:'boat2', url:'assets/kenney/watercraft/boat-row-large.glb',worldX:2280, base:'water', px:130, rotY:-1.05,yoff:32, bob:1, phase:2.3, bobAmp:6, rockAmp:0.045, bobSpd:0.0014},
-      {key:'boat3', url:'assets/kenney/watercraft/boat-row-small.glb',worldX:3360, base:'water', px:82,  rotY:1.7,  yoff:24, bob:1, phase:4.1, bobAmp:5, rockAmp:0.055, bobSpd:0.0018},
-      {key:'tree',  url:'assets/kenney/foliage-tree.png',             worldX:780,  base:'far', px:80, is2d:true, yoff:0},
+      {key:'boat',  url:'/assets/kenney/watercraft/boat-row-small.glb',worldX:560,  base:'water', px:90,  rotY:1.4,  yoff:26, bob:1, phase:0.0, bobAmp:5, rockAmp:0.055, bobSpd:0.0016},
+      {key:'boat2', url:'/assets/kenney/watercraft/boat-row-large.glb',worldX:2280, base:'water', px:130, rotY:-1.05,yoff:32, bob:1, phase:2.3, bobAmp:6, rockAmp:0.045, bobSpd:0.0014},
+      {key:'boat3', url:'/assets/kenney/watercraft/boat-row-small.glb',worldX:3360, base:'water', px:82,  rotY:1.7,  yoff:24, bob:1, phase:4.1, bobAmp:5, rockAmp:0.055, bobSpd:0.0018},
+      {key:'tree',  url:'/assets/kenney/foliage-tree.png',             worldX:780,  base:'far', px:80, is2d:true, yoff:0},
       // --- bank dressing: logs along the boy's embankment ---
-      {key:'logFront',  url:'assets/kenney/survival/tree-log.glb',         worldX:-130, gy:0.92, base:'foot', px:128, rotY:0.32},
-      {key:'logSmall',  url:'assets/kenney/survival/tree-log-small.glb',   worldX:355,  gy:0.88, base:'foot', px:80,  rotY:1.15}
+      {key:'logFront',  url:'/assets/kenney/survival/tree-log.glb',         worldX:-130, gy:0.92, base:'foot', px:128, rotY:0.32},
+      {key:'logSmall',  url:'/assets/kenney/survival/tree-log-small.glb',   worldX:355,  gy:0.88, base:'foot', px:80,  rotY:1.15}
     ];
     // --- procedural bank scatter along the whole skip path (camera pans 120 -> ~4220) ---
     (()=>{
       let s=20.17; const rnd=()=>{ const x=Math.sin(s++)*43758.5453; return x-Math.floor(x); };
       const big=[
-        {u:'assets/kenney/survival/tree-log.glb',      px:[110,140], ry:[-0.6,0.7]},
-        {u:'assets/kenney/survival/tree-log-small.glb', px:[68,96],  ry:[-3.14,3.14]}
+        {u:'/assets/kenney/survival/tree-log.glb',      px:[110,140], ry:[-0.6,0.7]},
+        {u:'/assets/kenney/survival/tree-log-small.glb', px:[68,96],  ry:[-3.14,3.14]}
       ];
       let n=0, i=0;
       for(let wx=470; wx<4500; wx += 450+rnd()*630){
@@ -1003,10 +1035,10 @@ void main(){
     const sun=new THREE.DirectionalLight(0xfff2cc,1.5); sun.position.set(150,190,90); scene.add(sun);
     scene.add(new THREE.AmbientLight(0xffffff,0.18));
     this.boyScene=scene; this.boyCam=cam;
-    const tex=new THREE.TextureLoader().load('assets/kenney/skaterMaleA.png',(t)=>{t.flipY=true;t.encoding=THREE.sRGBEncoding;t.needsUpdate=true;});
+    const tex=new THREE.TextureLoader().load('/assets/kenney/skaterMaleA.png',(t)=>{t.flipY=true;t.encoding=THREE.sRGBEncoding;t.needsUpdate=true;});
     tex.flipY=true; tex.encoding=THREE.sRGBEncoding;
     const loader=new THREE.FBXLoader();
-    loader.load('assets/kenney/characterMedium.fbx',(obj)=>{
+    loader.load('/assets/kenney/characterMedium.fbx',(obj)=>{
       const B={};
       obj.traverse(c=>{ if(c.isMesh){ c.material=new THREE.MeshStandardMaterial({map:tex,roughness:0.85,metalness:0.0}); c.material.skinning=true; c.material.needsUpdate=true; } if(c.isBone) B[c.name]=c; });
       const box=new THREE.Box3().setFromObject(obj); const sz=new THREE.Vector3(); box.getSize(sz);
@@ -1228,7 +1260,8 @@ void main(){
       ctx.font='600 '+ps+'px "Space Grotesk",sans-serif';
       const titleLines=this._wrap(ctx,b.pitch,maxW), lh=ps*1.12;
       ctx.font='500 '+ss+'px Manrope,sans-serif'; const slh=ss*1.24;
-      const bulletBlocks = b.bullets ? b.bullets.map(bl=>['\u2022  '+bl]) : [];
+      const bulletBlocks = b.bullets ? b.bullets.map(bl=>['\u2022  '+(typeof bl==='string'?bl:bl.stat)]) : [];
+      const ctxItems = b.bullets ? b.bullets.filter(bl=>bl && typeof bl==='object' && bl.ctx) : [];
       let maxBW=0; for(const blk of bulletBlocks) maxBW=Math.max(maxBW,ctx.measureText(blk[0]).width);
       const subLines = (!b.bullets && b.sub) ? this._wrap(ctx,b.sub,maxW) : null;
       const tailLines = b.tail ? this._wrap(ctx,b.tail,maxW) : null;
@@ -1236,7 +1269,8 @@ void main(){
       if(subLines) h += subLines.length*slh;
       if(bulletBlocks.length){ for(const blk of bulletBlocks) h += blk.length*slh; h += (bulletBlocks.length-1)*ss*0.30; }
       if(tailLines) h += ss*0.85 + tailLines.length*slh;
-      L={ps,ss,lh,slh,titleLines,bulletBlocks,subLines,tailLines,h};
+      if(ctxItems.length) h += ss*0.5 + slh; // exactly one rotating context line (D9)
+      L={ps,ss,lh,slh,titleLines,bulletBlocks,subLines,tailLines,h,ctxItems};
       if((h<=avail && maxBW<=availW) || ps<=10) break; scale*=0.92;
     }
     let ty=cy - L.h/2 + L.lh/2 - R*0.02;
@@ -1246,8 +1280,13 @@ void main(){
     if(L.bulletBlocks.length){ ctx.font='500 '+L.ss+'px Manrope,sans-serif';
       let target=0; for(const blk of L.bulletBlocks) for(const ln of blk) target=Math.max(target,ctx.measureText(ln).width);
       const lx=cx-target/2; ctx.textAlign='left';
-      for(const blk of L.bulletBlocks){ for(const ln of blk){ ctx.fillText(ln,lx,ty); ty+=L.slh; } ty+=L.ss*0.30; }
-      ty-=L.ss*0.30; ctx.textAlign='center'; }
+      // D9: one context line under the KPI list, cycling every 3s; its stat is drawn in red.
+      const rot = L.ctxItems.length ? Math.floor(performance.now()/3000) % L.bulletBlocks.length : -1;
+      L.bulletBlocks.forEach((blk,bi)=>{ ctx.fillStyle = bi===rot ? '#e40f00' : '#0c3550'; for(const ln of blk){ ctx.fillText(ln,lx,ty); ty+=L.slh; } ty+=L.ss*0.30; });
+      ty-=L.ss*0.30; ctx.textAlign='center'; ctx.fillStyle='#0c3550';
+      if(rot>=0){ const item=b.bullets[rot]; if(item && item.ctx){ ty+=L.ss*0.5;
+        let cf=L.ss*0.85; ctx.font='italic 500 '+cf+'px Manrope,sans-serif'; const cw=ctx.measureText(item.ctx).width; if(cw>maxW){ cf=Math.max(9,cf*maxW/cw); ctx.font='italic 500 '+cf+'px Manrope,sans-serif'; }
+        ctx.fillText(item.ctx,cx,ty); ty+=L.slh; ctx.font='500 '+L.ss+'px Manrope,sans-serif'; } } }
     if(L.subLines){ ctx.font='500 '+L.ss+'px Manrope,sans-serif';
       let target=0; for(const ln of L.subLines) target=Math.max(target,ctx.measureText(ln).width);
       ctx.textAlign='left';
