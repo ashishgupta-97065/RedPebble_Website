@@ -1,7 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Live URLs only. /v2/ pages are noindex until promoted; add case-studies and insights URLs at promotion. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://redpebble.ai/</loc></url>
+  <url><loc>https://redpebble.ai/case-studies/</loc></url>
+  <url><loc>https://redpebble.ai/case-studies/ai-written-code</loc></url>
+  <url><loc>https://redpebble.ai/case-studies/manpower-automation</loc></url>
+  <url><loc>https://redpebble.ai/case-studies/lending-tat-reduction</loc></url>
+  <url><loc>https://redpebble.ai/case-studies/error-reduction</loc></url>
+  <url><loc>https://redpebble.ai/insights/</loc></url>
+  <url><loc>https://redpebble.ai/insights/copilot-to-autopilot</loc></url>
   <url><loc>https://redpebble.ai/privacy</loc></url>
   <url><loc>https://redpebble.ai/terms</loc></url>
 </urlset>

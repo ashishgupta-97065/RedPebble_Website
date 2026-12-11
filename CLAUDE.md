@@ -34,23 +34,39 @@ the entry needs sits flat in `public/`, with shared `assets/` at the root:
 public/
   index.html                  # the ROUTER (entry). Detects device:
                               #   ?view=mobile / ?view=desktop override, else MOBILE by default.
+                              #   Extras outside <x-dc>: #rp-hero (static first paint; becomes the whole
+                              #   landing page if the view fails: no WebGL, CDN blocked, 6s timeout),
+                              #   #rp-fallback-contact (plain form), #rp-seo (screen-reader / crawler copy
+                              #   of the canvas text), Organization JSON-LD.
   main.dc.html                # black liquid-ripple WebGL site (default for all devices)
   skip_pebble.dc.html         # boy-skips-stone WebGL scene (opt-in via "Skip the Pebble" → ?view=desktop)
-  privacy.html                # plain static Privacy Policy, served at /privacy (HAND-AUTHORED HERE —
-                              #   not in the design-tool zip; keep it when re-flattening). Linked from
-                              #   a line under the contact form's Send button in both views.
-  terms.html                  # plain static Terms of Service, served at /terms (HAND-AUTHORED HERE, same
-                              #   styles as privacy.html). privacy.html §06 + terms.html §04 are the YouTube
-                              #   API compliance text (YouTube ToS, Google Privacy Policy, deletion/revoke).
-  redpebble-shared.js         # shared logic: sendContact() etc. (CONTACT_EMAIL = ag@redpebble.ai)
+  privacy.html, terms.html    # static legal pages at /privacy, /terms (HAND-AUTHORED HERE, not in the
+                              #   design-tool zip). privacy §06 + terms §04 = YouTube API compliance text.
+  case-studies/               # index + 4 static case studies (/case-studies/<slug>)
+  insights/                   # index + articles (/insights/<slug>)
+  pages.css                   # shared styles for case studies / insights
+  _og/template.html           # share-image template (noindex; render to assets/og/<slug>.png, 1200×630)
+  redpebble-shared.js         # shared logic: sendContact, attribution, beacons, consent + trackers, booking
   support.js                  # DC runtime (never hand-edit)
-  assets/...                  # shared images / 3D models; views reference them as ../assets/...
+  sitemap.xml, robots.txt
+  _redirects                  # /v2/* → /:splat 301 (keeps old LinkedIn links working)
+  assets/...                  # shared images / 3D models / icons
 ```
 
-- Views reference `./support.js`, `./redpebble-shared.js` (siblings) and `../assets/...`.
-  Served at the site root, `../assets/` resolves to `/assets/` (URL root-clamping) — works.
+- All internal links and asset paths are ABSOLUTE (`/assets/...`, `/privacy`) and extension-less
+  (Cloudflare 307s `*.html`).
 - Runtime deps load from CDNs at view time (React→unpkg, three.js→cdnjs/jsdelivr, Google Fonts).
-  Real browsers fetch these fine; a sandboxed/headless browser may be blocked from them.
+  Real browsers fetch these fine; a sandboxed/headless browser lacks WebGL and shows the #rp-hero fallback.
+- **Icons / logo:** the glossy pebble stack has a TRANSPARENT master at `design/redpebble-icon-master.png`
+  (not deployed; bottom stone has a rim light + sheen so it reads on black; unlit original is
+  `design/redpebble-icon-master-raw.png`). Derived: `favicon-32.png`, `favicon.png`, `redpebble-icon-512.png`
+  (transparent), `apple-touch-icon.png` (180, on black), `redpebble-linkedin-400.png` (LinkedIn logo), and
+  composited into `redpebble-logo-white.png` (header), `redpebble-logo.png` (JSON-LD) and `og-image.png`.
+
+## History: v2 promotion (2026-12-11)
+The LinkedIn revamp was staged at `/v2/` (noindex) and promoted to the root on 2026-12-11:
+`public/v2/` was deleted, `/v2/*` 301s to the root, noindex removed, sitemap extended. Ashish approved the
+former `TODO-verify` draft copy. Client quotes on case studies stay commented out until real ones arrive.
 
 ## Source vs. deploy
 
@@ -58,17 +74,17 @@ Sources are authored externally (a design tool) and delivered as a zip with this
 `code/` (the working folder: `RedPebble Site.dc.html` = entry, the two views, the two .js)
 and a shared `code/../assets/`, plus `archive/` (version history — **gitignored, not deployed**).
 
-To deploy a new zip:
-1. Flatten `code/` into `public/`: `RedPebble Site.dc.html` → `public/index.html`; copy the two
-   `*.dc.html` views + `redpebble-shared.js` + `support.js` as-is (keep exact names); copy
-   `assets/` → `public/assets/`.
-2. Do NOT deploy `archive/` (kept in `.gitignore`).
-3. Keep `public/privacy.html` and `public/terms.html`, and re-add (in both views, if the new zip lacks them):
-   - the "By sending, you agree to our Privacy Policy and Terms" line under the Send button;
-   - the `.rp-legal` footer strip (YouTube logo + "RedPebble on YouTube" · Privacy Policy · Terms of
-     Service). It's YouTube compliance evidence: the homepage must show the Privacy link with YouTube
-     branding. Mobile: bottom-centre of the root div; desktop: bottom-right.
-4. Commit & push to `main`; Cloudflare auto-rebuilds. Verify at https://redpebble.ai.
+The root now carries many hand-made additions the zip won't have (router extras in index.html,
+GA/consent in redpebble-shared.js, case studies, insights). So DON'T blindly overwrite: merge a new
+zip's view changes into the existing files, then:
+1. Keep `privacy.html`, `terms.html`, `case-studies/`, `insights/`, `pages.css`, `_og/`, `_redirects`.
+2. In both views keep the "By sending, you agree to our Privacy Policy and Terms" line under Send, and
+   the `.rp-legal` footer strip (YouTube logo + "RedPebble on YouTube" · LinkedIn · Privacy Policy ·
+   Terms of Service · Cookie settings). The YouTube link is compliance evidence for the YouTube API
+   verification: the homepage must show the Privacy link with YouTube branding (also in `#rp-hero`).
+   Mobile: bottom-centre of the root div; desktop: bottom-right.
+3. Do NOT deploy `archive/` (kept in `.gitignore`).
+4. Run the checks below, commit & push to `main`; Cloudflare auto-rebuilds. Verify at https://redpebble.ai.
 
 ## Conventions
 
@@ -76,47 +92,29 @@ To deploy a new zip:
 - Contact: form posts via FormSubmit AJAX to `ag@redpebble.ai` (mailto fallback). FormSubmit needs
   a one-time activation — the first real submission emails a confirmation link to that inbox.
 - Palette: black bg, single red accent `#e40f00`; fonts Montserrat (mobile) / Manrope + Cormorant.
+- Keep KPI stat + context lines in sync across main.dc.html, skip_pebble.dc.html, #rp-seo / #rp-hero
+  in index.html and case-studies/index.html (check-copy-sync enforces the views ↔ #rp-seo part).
+- New insight article: copy an existing one, edit title/description/canonical/date/body, add a card at the
+  top of insights/index.html and its URL to sitemap.xml.
 
-## v2 (staging path for the LinkedIn revamp): `public/v2/` → https://redpebble.ai/v2/
-
-A parallel copy of the site, live in production but `noindex`, so it can be reviewed and linked
-from LinkedIn posts before it replaces the root. The live `/` is untouched until promotion.
-
-- **Layout:** `public/v2/` has the same flat DC layout as the root (`index.html` router, both views,
-  `redpebble-shared.js`, verbatim `support.js`, `privacy.html`, `terms.html`) plus `pages.css`,
-  `case-studies/` (index + 4), `insights/` (index + 1 starter article) and `_og/template.html`.
-- **Assets:** v2 files use ABSOLUTE `/assets/...` paths (root assets are shared, nothing duplicated).
-  Per-case-study share images live in `public/assets/og/<slug>.png` (1200×630, rendered from
-  `/v2/_og/template?stat=..&title=..&ctx=..` with a headless browser).
-- **Icons / logo:** the glossy pebble stack (red / grey / black) has a TRANSPARENT master at
-  `design/redpebble-icon-master.png` (not deployed; the bottom stone has an added rim light + sheen so it
-  reads on black, the unlit original is `design/redpebble-icon-master-raw.png`). Derived: `favicon-32.png`, `favicon.png` (transparent),
-  `redpebble-icon-512.png` (transparent), `apple-touch-icon.png` (180, on black), `redpebble-linkedin-400.png`
-  (on black, LinkedIn company logo). The same stones are composited into `redpebble-logo-white.png`
-  (header), `redpebble-logo.png` (full logo / JSON-LD) and `og-image.png`; the case-study share images
-  pick up the header logo via `_og/template.html`. These files are shared with the live root.
-- **Links:** internal links are extension-less (`/v2/privacy`, `/v2/case-studies/x`): Cloudflare 307s `*.html`.
-- **Copy edits go to v2 only** until promotion; target promotion within 2–3 weeks of launch so the
-  two copies don't drift. Draft copy is marked `TODO-verify` (KPI context lines, case-study bodies,
-  quotes, the insights article). Ashish must confirm each claim.
-- **`index.html` extras:** `#rp-hero` (static first paint; becomes the whole landing page if the view
-  fails: no WebGL, CDN blocked, 6s timeout), `#rp-fallback-contact` (plain form), `#rp-seo` (screen-reader /
-  crawler copy of the canvas text) and Organization JSON-LD.
-
-### Config (all in `public/v2/redpebble-shared.js`, top of file)
+### Config (all in `public/redpebble-shared.js`, top of file)
+- `GA4_MEASUREMENT_ID = 'G-XCEL5D9V7L'`: Google Analytics 4. Loads ONLY after the visitor clicks Accept
+  on the cookie bar (IP anonymised). Every `track()` event is also sent to GA as an event with
+  utm_source / utm_content; read them in GA → Reports → Engagement → Events. Empty = off.
 - `LINKEDIN_PARTNER_ID = ''`: set to the Insight Tag Partner ID (Campaign Manager → Analyze → Insight Tag).
-  Empty = no tag, no consent bar, no "Cookie settings" link. When set, the tag loads only after Accept.
+  Also loads only after Accept. The consent bar / "Cookie settings" link appear when either ID is set.
 - `BOOKING_URL = ''`: set to a Calendly/Cal.com link to show "Book 20 min with Ashish" (thank-you
   screens, case studies). Empty = hidden.
 
 ### Tagging LinkedIn post links
-`https://redpebble.ai/v2/case-studies/<slug>?utm_source=linkedin&utm_medium=social&utm_campaign=<theme>&utm_content=<post-slug>`
+`https://redpebble.ai/case-studies/<slug>?utm_source=linkedin&utm_medium=social&utm_campaign=<theme>&utm_content=<post-slug>`
 Default target: the case study matching the post. First touch is kept for the session, and every
 enquiry email includes utm_source/medium/campaign/content + referrer.
 
 ### Reading source counts
 The site sends beacons to `/__event/<event>/<utm_source|direct>/<utm_content|none>` (they 404 by design).
-Cloudflare dashboard → the Worker → Analytics/Logs, filter path starts with `/__event/`. Events:
+Cloudflare dashboard → the Worker → Analytics/Logs, filter path starts with `/__event/`. These count
+every visitor (no consent needed); GA only sees visitors who accepted cookies. Events:
 `contact-submit`, `contact-fail-api`, `contact-fail-inapp`, `contact-fail-mailto`, `cta-see-how`,
 `follow-linkedin`, `founder-linkedin`, `book-call`, `casestudy-view-<slug>`, `casestudy-index-view`,
 `insight-view-<slug>`, `insights-view`, `view-fallback-webgl`, `view-fallback-timeout`.
@@ -126,27 +124,9 @@ activation and the ag@redpebble.ai inbox, then send a test enquiry. If `contact-
 while posts are going out, test the form from the LinkedIn app. A high `view-fallback-*` rate means
 check the CDNs (unpkg / cdnjs).
 
-### Checks (run before every push touching v2)
-    node --test scripts/test-*.mjs      # shared-JS unit tests (attribution, beacons, sendContact, consent, ...)
-    node scripts/check-copy-sync.mjs    # canvas copy (hops / HOPS) must appear in #rp-seo; no retired copy
-    node scripts/check-seo.mjs          # every v2 page: lang, title <=60, description 70-160, canonical,
-                                        #   og/twitter tags, one <h1>, img alt, valid JSON-LD (Article/Breadcrumb)
-Neither is deployed (`scripts/` is outside `public/`).
-
-### YouTube compliance note
-v2 replaces the footer's YouTube link with LinkedIn. Before promoting, confirm the YouTube API
-verification no longer needs the YouTube-branded homepage link (privacy §06 / terms §04 remain).
-If it still does, keep a YouTube link in the `.rp-legal` strip.
-
-### Promotion checklist (v2 → root)
-1. `grep -r TODO-verify public/v2` is empty (or each remaining marker explicitly accepted).
-2. Copy `public/v2/*` over `public/` (keep `support.js` as is).
-3. Strip the `/v2/` prefixes from links everywhere, INCLUDING the consent bar's privacy link in
-   `redpebble-shared.js` and the `#rp-seo` / `#rp-hero` links in `index.html`.
-4. Remove `<meta name="robots" content="noindex">`; rewrite canonicals and og:url to root URLs.
-5. Add `/case-studies/...` and `/insights/...` to `public/sitemap.xml`.
-   Then `node scripts/check-seo.mjs --promoted` must pass (fails on any noindex or leftover `/v2/` URL,
-   including the breadcrumb / Article JSON-LD on case studies and insights).
-6. **Uncomment `/v2/* /:splat 301` in `public/_redirects`** (mandatory; verified that Workers static
-   assets parse `_redirects`, including `:splat`).
-7. Push, then verify `curl -I https://redpebble.ai/v2/case-studies/x` → 301 → `/case-studies/x`.
+### Checks (run before every push)
+    node --test scripts/test-*.mjs      # shared-JS unit tests (attribution, beacons, sendContact, consent, GA, ...)
+    node scripts/check-copy-sync.mjs    # canvas copy must appear in #rp-seo; no retired copy
+    node scripts/check-seo.mjs          # every page: lang, title <=60, description 70-160, canonical,
+                                        #   og/twitter tags, one <h1>, img alt, valid JSON-LD; no noindex, no /v2/ URL
+None are deployed (`scripts/` is outside `public/`).
