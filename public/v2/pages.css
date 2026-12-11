@@ -1,0 +1,63 @@
+/* Shared styles for v2 static pages (case studies, insights).
+   Base taken from privacy.html so the static pages read as one family.
+   Palette: black bg, single red accent #e40f00; Manrope + Cormorant Garamond. */
+:root { --rp-red:#e40f00; --rp-red-rgb:228,15,0; --rp-text:#f6f7f8; }
+* { box-sizing:border-box; }
+html, body { margin:0; background:#000; color:var(--rp-text); }
+body { font-family:'Manrope',sans-serif; font-size:16px; line-height:1.7; -webkit-font-smoothing:antialiased; }
+a { color:var(--rp-red); }
+a:hover { color:#ff5b4d; }
+:focus-visible { outline:2px solid #ff5b4d; outline-offset:2px; }
+.sr-only { position:absolute !important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+
+.wrap { max-width:760px; margin:0 auto; padding:32px 24px 80px; }
+header.site { display:flex; align-items:center; justify-content:space-between; gap:16px; padding-bottom:48px; }
+header.site img { height:34px; width:auto; display:block; }
+.back { font-size:13px; font-weight:600; letter-spacing:.03em; color:rgba(246,247,248,.7); text-decoration:none; border:1px solid rgba(255,255,255,.2); padding:8px 16px; border-radius:999px; white-space:nowrap; }
+.back:hover { color:#fff; border-color:rgba(255,255,255,.45); }
+
+.eyebrow { font-size:12px; font-weight:600; letter-spacing:.18em; text-transform:uppercase; color:rgba(246,247,248,.5); margin:0 0 14px; }
+h1 { font-family:'Cormorant Garamond',serif; font-weight:500; font-size:clamp(40px,8vw,60px); line-height:1.05; letter-spacing:-.01em; margin:0; }
+.lede { font-size:18px; line-height:1.6; color:rgba(246,247,248,.82); margin:18px 0 0; }
+h2 { font-size:18px; font-weight:700; color:#fff; margin:44px 0 10px; }
+h2 span { color:var(--rp-red); margin-right:10px; }
+p, li { color:rgba(246,247,248,.8); }
+ul { padding-left:20px; }
+li { margin:6px 0; }
+strong { color:#fff; font-weight:600; }
+
+/* Big result number */
+.kpi-hero { margin:36px 0 8px; padding:28px 26px; border-radius:20px; background:linear-gradient(160deg, rgba(var(--rp-red-rgb),.16), rgba(255,255,255,.03)); border:1px solid rgba(var(--rp-red-rgb),.35); }
+.kpi-hero .stat { font-family:'Space Grotesk','Manrope',sans-serif; font-weight:600; font-size:clamp(44px,11vw,76px); line-height:1; color:var(--rp-red); letter-spacing:-.02em; }
+.kpi-hero .what { font-size:18px; font-weight:600; color:#fff; margin-top:10px; }
+.kpi-hero .ctx { font-size:15px; color:rgba(246,247,248,.65); margin-top:4px; }
+
+/* Anonymous client quote (E5) */
+.rp-quote { margin:36px 0; padding:4px 0 4px 22px; border-left:3px solid var(--rp-red); }
+.rp-quote p { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:24px; line-height:1.4; color:#fff; margin:0; }
+.rp-quote cite { display:block; margin-top:10px; font-style:normal; font-size:13px; letter-spacing:.04em; color:rgba(246,247,248,.55); }
+
+/* Card grid (case study / insights index) */
+.card-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:14px; margin:36px 0; }
+.card { display:block; padding:22px 20px; border-radius:16px; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.12); text-decoration:none; color:var(--rp-text); transition:border-color .2s, background .2s; }
+.card:hover { border-color:rgba(var(--rp-red-rgb),.6); background:rgba(255,255,255,.06); color:var(--rp-text); }
+.card .stat { font-family:'Space Grotesk','Manrope',sans-serif; font-weight:600; font-size:30px; line-height:1.1; color:var(--rp-red); }
+.card .title { font-weight:600; font-size:16px; margin-top:8px; color:#fff; }
+.card .ctx { font-size:14px; color:rgba(246,247,248,.62); margin-top:4px; line-height:1.5; }
+.card .more { display:inline-block; margin-top:14px; font-size:13px; font-weight:600; color:#ff5b4d; }
+
+/* CTA row */
+.cta-row { display:flex; flex-wrap:wrap; gap:10px; margin:44px 0 0; padding-top:28px; border-top:1px solid rgba(255,255,255,.12); }
+.rp-btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:46px; padding:0 22px; border-radius:999px; font:600 14px 'Manrope',sans-serif; text-decoration:none; cursor:pointer; }
+.rp-btn-red { background:var(--rp-red); color:#fff; border:none; box-shadow:0 10px 30px rgba(var(--rp-red-rgb),.38); }
+.rp-btn-red:hover { color:#fff; }
+.rp-btn-ghost { background:transparent; color:#fff; border:1px solid rgba(255,255,255,.3); }
+.rp-btn-ghost:hover { color:#fff; border-color:rgba(255,255,255,.6); }
+.rp-booking { display:none !important; }
+html.rp-booking-on .rp-booking { display:inline-flex !important; }
+.rp-cookie-link { display:none; }
+html.rp-consent-on .rp-cookie-link { display:inline; }
+
+
+footer.site { margin-top:64px; padding-top:24px; border-top:1px solid rgba(255,255,255,.12); font-size:13px; color:rgba(246,247,248,.5); }
+footer.site a { color:inherit; }

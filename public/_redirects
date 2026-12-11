@@ -1,0 +1,4 @@
+# Cloudflare Workers static-assets redirects.
+# PROMOTION STEP (mandatory, D8): when v2 is copied over the root, uncomment the line below so every
+# /v2/ link already posted on LinkedIn keeps working. Then check: /v2/case-studies/x -> 301 -> /case-studies/x
+# /v2/* /:splat 301

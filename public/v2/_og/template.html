@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>OG card template</title>
+<!-- Share-image template (1200x630). Not linked anywhere; render with a headless browser:
+     /v2/_og/template.html?stat=80%25&title=TAT%20reduction&ctx=for%20a%20lending%20ops%20team&eyebrow=Case%20study
+     Save to public/assets/og/<slug>.png. -->
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&family=Space+Grotesk:wght@600&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;background:#000}
+  .card{position:relative;width:1200px;height:630px;overflow:hidden;background:#000;color:#f6f7f8;font-family:'Manrope',sans-serif}
+  .glow{position:absolute;right:-180px;top:-220px;width:760px;height:760px;border-radius:50%;background:radial-gradient(circle,rgba(228,15,0,.42),rgba(228,15,0,0) 65%)}
+  .ring{position:absolute;right:60px;top:40px;width:520px;height:520px;border-radius:50%;border:1px solid rgba(228,15,0,.35)}
+  .ring.r2{right:140px;top:120px;width:360px;height:360px;border-color:rgba(228,15,0,.25)}
+  .ring.r3{right:210px;top:190px;width:220px;height:220px;border-color:rgba(228,15,0,.2)}
+  .logo{position:absolute;left:72px;top:64px;height:46px}
+  .eyebrow{position:absolute;left:72px;top:200px;font-size:20px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:rgba(246,247,248,.55)}
+  .stat{position:absolute;left:68px;top:236px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:168px;line-height:1;color:#e40f00;letter-spacing:-.03em}
+  .title{position:absolute;left:72px;top:418px;font-size:46px;font-weight:700;color:#fff;max-width:900px;line-height:1.1}
+  .ctx{position:absolute;left:72px;top:482px;font-size:26px;color:rgba(246,247,248,.7);max-width:900px}
+  .url{position:absolute;left:72px;bottom:40px;font-size:20px;font-weight:600;color:rgba(246,247,248,.5);letter-spacing:.04em}
+</style>
+</head>
+<body>
+<div class="card" id="card">
+  <div class="glow"></div><div class="ring"></div><div class="ring r2"></div><div class="ring r3"></div>
+  <img class="logo" src="/assets/redpebble-logo-white.png" alt="">
+  <div class="eyebrow" id="eyebrow">Case study</div>
+  <div class="stat" id="stat"></div>
+  <div class="title" id="title"></div>
+  <div class="ctx" id="ctx"></div>
+  <div class="url">redpebble.ai</div>
+</div>
+<script>
+  var q = new URLSearchParams(location.search);
+  ['stat','title','ctx','eyebrow'].forEach(function (k) { if (q.has(k)) document.getElementById(k).textContent = q.get(k); });
+</script>
+</body>
+</html>
