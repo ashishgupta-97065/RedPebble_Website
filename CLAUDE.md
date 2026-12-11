@@ -129,6 +129,8 @@ check the CDNs (unpkg / cdnjs).
 ### Checks (run before every push touching v2)
     node --test scripts/test-*.mjs      # shared-JS unit tests (attribution, beacons, sendContact, consent, ...)
     node scripts/check-copy-sync.mjs    # canvas copy (hops / HOPS) must appear in #rp-seo; no retired copy
+    node scripts/check-seo.mjs          # every v2 page: lang, title <=60, description 70-160, canonical,
+                                        #   og/twitter tags, one <h1>, img alt, valid JSON-LD (Article/Breadcrumb)
 Neither is deployed (`scripts/` is outside `public/`).
 
 ### YouTube compliance note
@@ -143,6 +145,8 @@ If it still does, keep a YouTube link in the `.rp-legal` strip.
    `redpebble-shared.js` and the `#rp-seo` / `#rp-hero` links in `index.html`.
 4. Remove `<meta name="robots" content="noindex">`; rewrite canonicals and og:url to root URLs.
 5. Add `/case-studies/...` and `/insights/...` to `public/sitemap.xml`.
+   Then `node scripts/check-seo.mjs --promoted` must pass (fails on any noindex or leftover `/v2/` URL,
+   including the breadcrumb / Article JSON-LD on case studies and insights).
 6. **Uncomment `/v2/* /:splat 301` in `public/_redirects`** (mandatory; verified that Workers static
    assets parse `_redirects`, including `:splat`).
 7. Push, then verify `curl -I https://redpebble.ai/v2/case-studies/x` → 301 → `/case-studies/x`.
