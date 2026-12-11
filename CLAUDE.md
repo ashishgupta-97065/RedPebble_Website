@@ -89,7 +89,8 @@ from LinkedIn posts before it replaces the root. The live `/` is untouched until
   Per-case-study share images live in `public/assets/og/<slug>.png` (1200×630, rendered from
   `/v2/_og/template?stat=..&title=..&ctx=..` with a headless browser).
 - **Icons / logo:** the glossy pebble stack (red / grey / black) has a TRANSPARENT master at
-  `design/redpebble-icon-master.png` (not deployed). Derived: `favicon-32.png`, `favicon.png` (transparent),
+  `design/redpebble-icon-master.png` (not deployed; the bottom stone has an added rim light + sheen so it
+  reads on black, the unlit original is `design/redpebble-icon-master-raw.png`). Derived: `favicon-32.png`, `favicon.png` (transparent),
   `redpebble-icon-512.png` (transparent), `apple-touch-icon.png` (180, on black), `redpebble-linkedin-400.png`
   (on black, LinkedIn company logo). The same stones are composited into `redpebble-logo-white.png`
   (header), `redpebble-logo.png` (full logo / JSON-LD) and `og-image.png`; the case-study share images
