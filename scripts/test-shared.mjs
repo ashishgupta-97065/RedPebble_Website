@@ -318,3 +318,28 @@ test('click delegation: data-rp-track fires a beacon from a nested child; book/c
   const plain = makeEl('div'); plain.parentNode = document;
   const n = beacons.length; fire(plain); assert.equal(beacons.length, n, 'untagged clicks do nothing');
 });
+
+test('navKeyDir: paging keys map to directions; typing and focused controls are left alone', () => {
+  const { RP } = load();
+  const ev = (key, tag = 'BODY', extra = {}) => ({ key, target: { tagName: tag, isContentEditable: false }, ...extra });
+  assert.equal(RP.navKeyDir(ev('ArrowDown')), 1);
+  assert.equal(RP.navKeyDir(ev('PageDown')), 1);
+  assert.equal(RP.navKeyDir(ev(' ')), 1);
+  assert.equal(RP.navKeyDir(ev(' ', 'BODY', { shiftKey: true })), -1);
+  assert.equal(RP.navKeyDir(ev('ArrowUp')), -1);
+  assert.equal(RP.navKeyDir(ev('Home')), 'home');
+  assert.equal(RP.navKeyDir(ev('End')), 'end');
+  assert.equal(RP.navKeyDir(ev('Enter')), 0, 'Enter is not paging by default');
+  assert.equal(RP.navKeyDir(ev('Enter'), { enter: true }), 1, 'desktop opts in to Enter');
+  for (const tag of ['INPUT', 'TEXTAREA', 'SELECT']) {
+    assert.equal(RP.navKeyDir(ev(' ', tag)), 0, `space in ${tag}`);
+    assert.equal(RP.navKeyDir(ev('ArrowDown', tag)), 0, `arrow in ${tag}`);
+  }
+  assert.equal(RP.navKeyDir({ key: ' ', target: { tagName: 'DIV', isContentEditable: true } }), 0);
+  assert.equal(RP.navKeyDir(ev(' ', 'BUTTON')), 0, 'space activates a focused button');
+  assert.equal(RP.navKeyDir(ev('Enter', 'A'), { enter: true }), 0, 'enter follows a focused link');
+  assert.equal(RP.navKeyDir(ev('ArrowDown', 'BUTTON')), 1, 'arrows still page from a focused button');
+  assert.equal(RP.navKeyDir(ev('ArrowDown', 'BODY', { metaKey: true })), 0, 'Cmd+Arrow is the browser\'s');
+  assert.equal(RP.navKeyDir(ev('ArrowDown', 'BODY', { defaultPrevented: true })), 0);
+  assert.equal(RP.navKeyDir(ev('a')), 0);
+});

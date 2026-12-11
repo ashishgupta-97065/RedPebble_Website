@@ -358,6 +358,25 @@
   if (html && LINKEDIN_PARTNER_ID) addClass('rp-consent-on');
   if (doc && doc.addEventListener) doc.addEventListener('click', onClick, true);
 
+  // ---- Keyboard paging --------------------------------------------------------
+  // Both views page with the keyboard. navKeyDir(e) returns +1 / -1 / 'home' / 'end' for a paging key,
+  // or 0 when the key must be left alone: modifier combos, already-handled events, typing in a form
+  // field, or Space/Enter on a focused button or link (those keys activate the control).
+  // opts.enter: also treat Enter as "next" (desktop scene).
+  function navKeyDir(e, opts) {
+    if (!e || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return 0;
+    var t = e.target, tag = t && t.tagName ? String(t.tagName).toLowerCase() : '';
+    if (tag === 'input' || tag === 'textarea' || tag === 'select' || (t && t.isContentEditable)) return 0;
+    var k = e.key;
+    if ((k === ' ' || k === 'Spacebar' || k === 'Enter') && (tag === 'button' || tag === 'a' || tag === 'summary')) return 0;
+    if (k === 'ArrowDown' || k === 'PageDown' || k === 'ArrowRight' || (k === ' ' && !e.shiftKey) || k === 'Spacebar') return 1;
+    if (k === 'Enter' && opts && opts.enter) return 1;
+    if (k === 'ArrowUp' || k === 'PageUp' || k === 'ArrowLeft' || (k === ' ' && e.shiftKey)) return -1;
+    if (k === 'Home') return 'home';
+    if (k === 'End') return 'end';
+    return 0;
+  }
+
   onDomReady(function () {
     startReadyTimer();
     initConsent();
@@ -381,6 +400,7 @@
     openCookieSettings: openCookieSettings,
     viewReady: viewReady,
     viewFailed: viewFailed,
+    navKeyDir: navKeyDir,
     _readParams: readParams,
     _cleanValue: cleanValue,
     _slug: slug,

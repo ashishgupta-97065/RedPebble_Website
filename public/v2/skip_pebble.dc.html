@@ -241,7 +241,10 @@ class Component extends DCLogic {
     const _bp=_sp.get('beat');
     if(_bp){ setTimeout(()=>{ const bb=Math.max(1,Math.min(5,+_bp)); this.beat=bb; this.camX=this.HOPX[bb]; this.pebbleX=this.HOPX[bb]; this.pebbleY=this.waterLine; this.pebbleAlpha=1; this.showBeatContent(bb); this.locked=true; }, 500); }
 
-    this.onKey=(e)=>{ const k=e.key;
+    this.onKey=(e)=>{ const RP=window.RedPebbleShared;
+      // v2: shared guard, so typing in the contact form (or Space/Enter on a focused button) is never hijacked.
+      if(RP&&RP.navKeyDir){ const d=RP.navKeyDir(e,{enter:true}); if(d===1||d===-1){ e.preventDefault(); this.advance(d); } return; }
+      const k=e.key, tg=e.target&&e.target.tagName; if(tg==='INPUT'||tg==='TEXTAREA'||tg==='SELECT') return;
       if(['ArrowRight','ArrowDown',' ','Enter','PageDown'].includes(k)){e.preventDefault();this.advance(1);}
       else if(['ArrowLeft','ArrowUp','PageUp'].includes(k)){e.preventDefault();this.advance(-1);} };
     this.onWheel=(e)=>{ e.preventDefault(); if(this.locked) return; this.wheelAcc+=e.deltaY; if(Math.abs(this.wheelAcc)>55){this.advance(this.wheelAcc>0?1:-1); this.wheelAcc=0;} };

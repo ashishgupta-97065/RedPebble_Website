@@ -162,6 +162,7 @@ class Component extends DCLogic {
     if(this._pd) window.removeEventListener('pointerdown',this._pd);
     if(this._wheel && this.scrollerRef.current) this.scrollerRef.current.removeEventListener('wheel',this._wheel);
     if(this.io) this.io.disconnect();
+    if(this._key) window.removeEventListener('keydown',this._key);
   }
   // ---------- WebGL ----------
   initGL(){
@@ -295,6 +296,11 @@ class Component extends DCLogic {
     // snap point (per spec). No wheel hijack — that was the source of skipping.
     const dots=this.railRef.current.querySelectorAll('[data-dot]');
     dots.forEach(btn=>btn.addEventListener('click',()=>{ this.goTo(+btn.dataset.dot); }));
+    // Keyboard paging (arrows / PageUp/Down / Space / Home / End), one section per key, same easing as the dots.
+    this._key=(e)=>{ const RP=window.RedPebbleShared; const d=RP&&RP.navKeyDir?RP.navKeyDir(e):0; if(!d) return;
+      e.preventDefault(); const cur=(this.active==null?0:this.active);
+      this.goTo(d==='home'?0:d==='end'?6:cur+d); };
+    window.addEventListener('keydown',this._key);
     this._needDraw=true; this.setActive(0);
   }
   goTo(i){
