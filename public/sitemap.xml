@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Live URLs only. /v2/ pages are noindex until promoted; add case-studies and insights URLs at promotion. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://redpebble.ai/</loc></url>
+  <url><loc>https://redpebble.ai/privacy</loc></url>
+  <url><loc>https://redpebble.ai/terms</loc></url>
+</urlset>

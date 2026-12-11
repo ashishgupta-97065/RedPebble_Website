@@ -76,3 +76,73 @@ To deploy a new zip:
 - Contact: form posts via FormSubmit AJAX to `ag@redpebble.ai` (mailto fallback). FormSubmit needs
   a one-time activation — the first real submission emails a confirmation link to that inbox.
 - Palette: black bg, single red accent `#e40f00`; fonts Montserrat (mobile) / Manrope + Cormorant.
+
+## v2 (staging path for the LinkedIn revamp): `public/v2/` → https://redpebble.ai/v2/
+
+A parallel copy of the site, live in production but `noindex`, so it can be reviewed and linked
+from LinkedIn posts before it replaces the root. The live `/` is untouched until promotion.
+
+- **Layout:** `public/v2/` has the same flat DC layout as the root (`index.html` router, both views,
+  `redpebble-shared.js`, verbatim `support.js`, `privacy.html`, `terms.html`) plus `pages.css`,
+  `case-studies/` (index + 4), `insights/` (index + 1 starter article) and `_og/template.html`.
+- **Assets:** v2 files use ABSOLUTE `/assets/...` paths (root assets are shared, nothing duplicated).
+  Per-case-study share images live in `public/assets/og/<slug>.png` (1200×630, rendered from
+  `/v2/_og/template?stat=..&title=..&ctx=..` with a headless browser).
+- **Icons / logo:** the glossy pebble stack (red / grey / black) has a TRANSPARENT master at
+  `design/redpebble-icon-master.png` (not deployed; the bottom stone has an added rim light + sheen so it
+  reads on black, the unlit original is `design/redpebble-icon-master-raw.png`). Derived: `favicon-32.png`, `favicon.png` (transparent),
+  `redpebble-icon-512.png` (transparent), `apple-touch-icon.png` (180, on black), `redpebble-linkedin-400.png`
+  (on black, LinkedIn company logo). The same stones are composited into `redpebble-logo-white.png`
+  (header), `redpebble-logo.png` (full logo / JSON-LD) and `og-image.png`; the case-study share images
+  pick up the header logo via `_og/template.html`. These files are shared with the live root.
+- **Links:** internal links are extension-less (`/v2/privacy`, `/v2/case-studies/x`): Cloudflare 307s `*.html`.
+- **Copy edits go to v2 only** until promotion; target promotion within 2–3 weeks of launch so the
+  two copies don't drift. Draft copy is marked `TODO-verify` (KPI context lines, case-study bodies,
+  quotes, the insights article). Ashish must confirm each claim.
+- **`index.html` extras:** `#rp-hero` (static first paint; becomes the whole landing page if the view
+  fails: no WebGL, CDN blocked, 6s timeout), `#rp-fallback-contact` (plain form), `#rp-seo` (screen-reader /
+  crawler copy of the canvas text) and Organization JSON-LD.
+
+### Config (all in `public/v2/redpebble-shared.js`, top of file)
+- `LINKEDIN_PARTNER_ID = ''`: set to the Insight Tag Partner ID (Campaign Manager → Analyze → Insight Tag).
+  Empty = no tag, no consent bar, no "Cookie settings" link. When set, the tag loads only after Accept.
+- `BOOKING_URL = ''`: set to a Calendly/Cal.com link to show "Book 20 min with Ashish" (thank-you
+  screens, case studies). Empty = hidden.
+
+### Tagging LinkedIn post links
+`https://redpebble.ai/v2/case-studies/<slug>?utm_source=linkedin&utm_medium=social&utm_campaign=<theme>&utm_content=<post-slug>`
+Default target: the case study matching the post. First touch is kept for the session, and every
+enquiry email includes utm_source/medium/campaign/content + referrer.
+
+### Reading source counts
+The site sends beacons to `/__event/<event>/<utm_source|direct>/<utm_content|none>` (they 404 by design).
+Cloudflare dashboard → the Worker → Analytics/Logs, filter path starts with `/__event/`. Events:
+`contact-submit`, `contact-fail-api`, `contact-fail-inapp`, `contact-fail-mailto`, `cta-see-how`,
+`follow-linkedin`, `founder-linkedin`, `book-call`, `casestudy-view-<slug>`, `casestudy-index-view`,
+`insight-view-<slug>`, `insights-view`, `view-fallback-webgl`, `view-fallback-timeout`.
+
+**Weekly check:** look at the `/__event/` counts. If `contact-fail-api` > 0, check the FormSubmit
+activation and the ag@redpebble.ai inbox, then send a test enquiry. If `contact-submit` = 0 for a week
+while posts are going out, test the form from the LinkedIn app. A high `view-fallback-*` rate means
+check the CDNs (unpkg / cdnjs).
+
+### Checks (run before every push touching v2)
+    node --test scripts/test-*.mjs      # shared-JS unit tests (attribution, beacons, sendContact, consent, ...)
+    node scripts/check-copy-sync.mjs    # canvas copy (hops / HOPS) must appear in #rp-seo; no retired copy
+Neither is deployed (`scripts/` is outside `public/`).
+
+### YouTube compliance note
+v2 replaces the footer's YouTube link with LinkedIn. Before promoting, confirm the YouTube API
+verification no longer needs the YouTube-branded homepage link (privacy §06 / terms §04 remain).
+If it still does, keep a YouTube link in the `.rp-legal` strip.
+
+### Promotion checklist (v2 → root)
+1. `grep -r TODO-verify public/v2` is empty (or each remaining marker explicitly accepted).
+2. Copy `public/v2/*` over `public/` (keep `support.js` as is).
+3. Strip the `/v2/` prefixes from links everywhere, INCLUDING the consent bar's privacy link in
+   `redpebble-shared.js` and the `#rp-seo` / `#rp-hero` links in `index.html`.
+4. Remove `<meta name="robots" content="noindex">`; rewrite canonicals and og:url to root URLs.
+5. Add `/case-studies/...` and `/insights/...` to `public/sitemap.xml`.
+6. **Uncomment `/v2/* /:splat 301` in `public/_redirects`** (mandatory; verified that Workers static
+   assets parse `_redirects`, including `:splat`).
+7. Push, then verify `curl -I https://redpebble.ai/v2/case-studies/x` → 301 → `/case-studies/x`.
