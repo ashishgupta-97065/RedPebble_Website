@@ -91,7 +91,7 @@ from LinkedIn posts before it replaces the root. The live `/` is untouched until
 - **Icons:** the pebble-stack mark (red / grey / black stones on black) is the site icon. Square, black
   background, no transparency: `favicon-32.png`, `favicon.png` (64, tighter crop), `apple-touch-icon.png`
   (180), `redpebble-icon-512.png`, `redpebble-linkedin-400.png` (LinkedIn company logo). Regenerate all
-  from the 1254px master if it changes.
+  from `design/redpebble-icon-master.png` (1254px, not deployed) if it changes.
 - **Links:** internal links are extension-less (`/v2/privacy`, `/v2/case-studies/x`): Cloudflare 307s `*.html`.
 - **Copy edits go to v2 only** until promotion; target promotion within 2–3 weeks of launch so the
   two copies don't drift. Draft copy is marked `TODO-verify` (KPI context lines, case-study bodies,
