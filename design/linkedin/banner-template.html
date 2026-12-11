@@ -1,0 +1,25 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;background:#000}
+.b{position:relative;overflow:hidden;background:#000;color:#f6f7f8;font-family:Manrope,sans-serif}
+.glow{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(228,15,0,.40),rgba(228,15,0,0) 62%)}
+.ring{position:absolute;border-radius:50%;border:1px solid rgba(228,15,0,.38);transform:translate(-50%,-50%)}
+.stones{position:absolute;transform:translate(-50%,-50%);filter:drop-shadow(0 10px 24px rgba(0,0,0,.6))}
+.t{position:absolute;font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:-.01em;line-height:1.05}
+.t span{color:#e40f00}
+.s{position:absolute;font-weight:600;color:rgba(246,247,248,.66);letter-spacing:.02em}
+.s b{color:#fff;font-weight:700}
+</style></head><body><div class="b" id="b"></div>
+<script>
+const q=new URLSearchParams(location.search), W=+q.get('w'), H=+q.get('h'), mode=q.get('mode');
+const b=document.getElementById('b'); b.style.width=W+'px'; b.style.height=H+'px';
+const k=Math.min(H/191, W/1128);                               // scale everything from the 1128x191 design
+const cx = mode==='profile' ? W*0.85 : W*0.83, cy=H*0.5;
+const g=document.createElement('div'); g.className='glow'; const gs=(mode==='profile'?H*2.4:H*3.2); Object.assign(g.style,{width:gs+'px',height:gs+'px',left:(cx-gs/2)+'px',top:(cy-gs/2)+'px'}); b.appendChild(g);
+[1.9,1.45,1.05,0.68].forEach((r,i)=>{const d=document.createElement('div'); d.className='ring'; const s=(mode==='profile'?H*0.75:H)*r; Object.assign(d.style,{width:s+'px',height:s*0.42+'px',left:cx+'px',top:(cy+H*0.30)+'px',opacity:1-i*0.12}); b.appendChild(d);});
+const im=document.createElement('img'); im.className='stones'; im.src='../../public/assets/redpebble-icon-512.png'; const ss=mode==='profile'?H*0.70:H*0.92; Object.assign(im.style,{width:ss+'px',left:cx+'px',top:(cy-H*0.02)+'px'}); b.appendChild(im);
+const tx = mode==='profile' ? W*0.30 : W*0.255;   // left edge of text (clear of the logo overlap)
+const t=document.createElement('div'); t.className='t'; t.innerHTML='Creating AI ripples that<br><span>transform your organization</span>'; Object.assign(t.style,{left:tx+'px',top:(mode==='profile'?H*0.30:H*0.22)+'px',fontSize:(30*k)+'px'}); b.appendChild(t);
+const s=document.createElement('div'); s.className='s'; s.innerHTML='AI agents &amp; automation, tailored to how you work &nbsp;·&nbsp; <b>redpebble.ai</b>'; Object.assign(s.style,{left:(tx+2*k)+'px',top:(mode==='profile'?H*0.60:H*0.66)+'px',fontSize:(12.5*k)+'px'}); b.appendChild(s);
+</script></body></html>
