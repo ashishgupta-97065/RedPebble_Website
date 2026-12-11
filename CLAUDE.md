@@ -88,6 +88,10 @@ from LinkedIn posts before it replaces the root. The live `/` is untouched until
 - **Assets:** v2 files use ABSOLUTE `/assets/...` paths (root assets are shared, nothing duplicated).
   Per-case-study share images live in `public/assets/og/<slug>.png` (1200×630, rendered from
   `/v2/_og/template?stat=..&title=..&ctx=..` with a headless browser).
+- **Icons:** the pebble-stack mark (red / grey / black stones on black) is the site icon. Square, black
+  background, no transparency: `favicon-32.png`, `favicon.png` (64, tighter crop), `apple-touch-icon.png`
+  (180), `redpebble-icon-512.png`, `redpebble-linkedin-400.png` (LinkedIn company logo). Regenerate all
+  from the 1254px master if it changes.
 - **Links:** internal links are extension-less (`/v2/privacy`, `/v2/case-studies/x`): Cloudflare 307s `*.html`.
 - **Copy edits go to v2 only** until promotion; target promotion within 2–3 weeks of launch so the
   two copies don't drift. Draft copy is marked `TODO-verify` (KPI context lines, case-study bodies,
